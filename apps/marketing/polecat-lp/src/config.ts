@@ -92,7 +92,7 @@ export const OFFER = {
      * safari we sell — we have no confirmed floor price. Never render it as
      * "à partir de"; always tie it to the 6-day example.
      */
-    pricePerPerson: 2800,
+    pricePerPerson: 2750,
 }
 
 /* -------------------------------------------------------------------------- */

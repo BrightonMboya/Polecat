@@ -24,7 +24,12 @@ export type WhyBookItem = { title: string; desc: string }
 export type Faq = { question: string; answer: string }
 export type TrustSignal = { icon: IconName; text: string }
 
-export type ItineraryLodge = { name: string; area: string } | null
+/**
+ * `area` is omitted when the operator hasn't confirmed where the property is.
+ * `images` are full CDN urls; set them on the first night only when a lodge
+ * spans consecutive days, so the same photos don't repeat down the page.
+ */
+export type ItineraryLodge = { name: string; area?: string; images?: string[] } | null
 /**
  * `anchor` is optional and, where set, becomes the day card's id — this is how
  * the #serengeti / #ngorongoro / #tarangire Google Ads sitelinks land on the

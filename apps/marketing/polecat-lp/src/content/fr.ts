@@ -19,6 +19,12 @@
 import { FX, OFFER, eurEquivalent, eurFr, usdFr } from '../config'
 import type { LandingCopy } from './types'
 
+// Photos des hébergements de l'itinéraire, fournies par le client.
+const LODGE_CDN = 'https://assets.makisala.com/accommodations'
+const NAKUPENDA = `${LODGE_CDN}/3e8bf82a-d639-43b3-b3b9-3a73f0f04c1f/`
+const EMBALAKAI = `${LODGE_CDN}/cccbed84-ad63-4133-ab55-8f6629b3429e/`
+const JUNGLE_PEARL = `${LODGE_CDN}/4bf89945-a751-4867-ba84-fd752f063773/`
+
 export const content: LandingCopy = {
     lang: 'fr',
     ogLocale: 'fr_FR',
@@ -78,13 +84,29 @@ export const content: LandingCopy = {
             name: 'Arrivée à Arusha',
             description:
                 'Accueil à votre arrivée et transfert vers votre hébergement à Arusha, point de départ du circuit nord. Une soirée tranquille pour récupérer du vol avant le début du safari.',
-            lodge: { name: 'Melia Arusha', area: 'Arusha' },
+            lodge: { name: 'Farmhouse', area: 'Arusha' },
         },
         {
             name: 'Vol vers le parc national du Serengeti',
             description:
                 'Après le petit-déjeuner, transfert vers votre vol pour le Serengeti. Rejoindre le parc par les airs évite une longue journée de route et permet de commencer l’observation plus tôt : premier safari en véhicule dès l’arrivée, avant de rejoindre votre camp.',
-            lodge: { name: 'Lala Salama', area: 'Serengeti' },
+            lodge: {
+                name: 'Nakupenda Luxury Camp',
+                area: 'Serengeti',
+                images: [
+                    `${NAKUPENDA}1783423086855-nakupenda-luxury-camp-14.jpg`,
+                    `${NAKUPENDA}1783423087247-nakupenda-luxury-camp-4.jpg`,
+                    `${NAKUPENDA}1783423087600-nakupenda-luxury-camp-11.jpg`,
+                    `${NAKUPENDA}1783423088041-nakupenda-luxury-camp-10.jpg`,
+                    `${NAKUPENDA}1783423088381-nakupenda-luxury-camp-67.jpg`,
+                    `${NAKUPENDA}1783423108149-nakupenda-luxury-camp-74.jpg`,
+                    `${NAKUPENDA}1783423108516-nakupenda-luxury-camp-66.jpg`,
+                    `${NAKUPENDA}1783423108849-nakupenda-luxury-camp-2.jpg`,
+                    `${NAKUPENDA}1783423109203-nakupenda-luxury-camp-50.jpg`,
+                    `${NAKUPENDA}1783423109943-nakupenda-luxury-camp-54.jpg`,
+                    `${NAKUPENDA}1783423110308-nakupenda-luxury-camp-27.jpg`,
+                ],
+            },
             // Cible du sitelink « Safari au Serengeti ».
             anchor: 'serengeti',
         },
@@ -92,19 +114,58 @@ export const content: LandingCopy = {
             name: 'Journée complète de safari dans le Serengeti',
             description:
                 'Une journée entière dans le Serengeti avec votre guide privé, à la recherche des lions, éléphants, girafes, guépards et léopards, au fil des plaines et des rivières du parc.',
-            lodge: { name: 'Kubu Kubu', area: 'Serengeti' },
+            lodge: { name: 'Nakupenda Luxury Camp', area: 'Serengeti' },
         },
         {
             name: 'Du Serengeti aux hauts plateaux du Ngorongoro',
             description:
                 'Un dernier safari dans le Serengeti le matin, puis route vers les hauts plateaux du Ngorongoro. Le trajet traverse des zones riches en faune et offre de nouvelles occasions d’observation avant l’arrivée en fin de journée.',
-            lodge: { name: "Lion's Paw", area: 'Hauts plateaux du Ngorongoro' },
+            lodge: {
+                name: 'Embalakai Camp',
+                area: 'Ngorongoro',
+                images: [
+                    `${EMBALAKAI}0.jpg`,
+                    `${EMBALAKAI}1.jpg`,
+                    `${EMBALAKAI}10.jpg`,
+                    `${EMBALAKAI}11.jpg`,
+                    `${EMBALAKAI}2.jpg`,
+                    `${EMBALAKAI}3.jpg`,
+                    `${EMBALAKAI}4.jpg`,
+                    `${EMBALAKAI}5.jpg`,
+                    `${EMBALAKAI}6.jpg`,
+                    `${EMBALAKAI}7.jpg`,
+                    `${EMBALAKAI}8.jpg`,
+                    `${EMBALAKAI}9.jpg`,
+                ],
+            },
         },
         {
-            name: 'Cratère du Ngorongoro, puis lac Burunge',
+            name: 'Journée dans le cratère du Ngorongoro',
             description:
-                'Descente dans le cratère du Ngorongoro pour une journée de safari : c’est l’un des sites où la faune est la plus dense de Tanzanie, avec de bonnes chances d’observer lions, éléphants, buffles, hippopotames et flamants roses. Route ensuite vers le lac Burunge.',
-            lodge: { name: 'Baobab', area: 'Lac Burunge' },
+                'Descente dans le cratère du Ngorongoro pour une journée de safari : c’est l’un des sites où la faune est la plus dense de Tanzanie, avec de bonnes chances d’observer lions, éléphants, buffles, hippopotames et flamants roses. Route ensuite vers votre hébergement pour la nuit.',
+            // Emplacement de Jungle Pearl non confirmé par le client : pas de zone affichée.
+            lodge: {
+                name: 'Jungle Pearl Resort',
+                images: [
+                    `${JUNGLE_PEARL}01-hero-bomas-dusk.jpg`,
+                    `${JUNGLE_PEARL}02-maasai-boma-exterior.jpg`,
+                    `${JUNGLE_PEARL}03-boma-architecture-palms.jpg`,
+                    `${JUNGLE_PEARL}04-house-veranda-garden.jpg`,
+                    `${JUNGLE_PEARL}05-round-cottage-garden.jpg`,
+                    `${JUNGLE_PEARL}06-garden-grounds-path.jpg`,
+                    `${JUNGLE_PEARL}07-swimming-pool.jpg`,
+                    `${JUNGLE_PEARL}08-restaurant-bar-hall.jpg`,
+                    `${JUNGLE_PEARL}09-moroccan-lounge.jpg`,
+                    `${JUNGLE_PEARL}10-communal-dining-lanterns.jpg`,
+                    `${JUNGLE_PEARL}11-farm-house-exterior.jpg`,
+                    `${JUNGLE_PEARL}12-farm-house-living-room.jpg`,
+                    `${JUNGLE_PEARL}13-maasai-boma-interior.jpg`,
+                    `${JUNGLE_PEARL}14-bedroom-canopy-net.jpg`,
+                    `${JUNGLE_PEARL}15-suite-bathtub-net-bed.jpg`,
+                    `${JUNGLE_PEARL}16-glamping-tent-interior.jpg`,
+                    `${JUNGLE_PEARL}18-bathroom-vanity.jpg`,
+                ],
+            },
             // Cible du sitelink « Cratère du Ngorongoro ».
             anchor: 'ngorongoro',
         },

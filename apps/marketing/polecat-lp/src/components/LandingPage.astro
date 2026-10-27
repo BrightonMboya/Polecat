@@ -198,12 +198,19 @@ const hasTestimonials = copy.testimonials.length > 0
                                     {day.lodge ? (
                                         <span class="text-gray-700">
                                             {copy.overnightLabel} : <span class="font-semibold text-gray-900">{day.lodge.name}</span>
-                                            <span class="text-gray-500"> · {day.lodge.area}</span>
+                                            {day.lodge.area && <span class="text-gray-500"> · {day.lodge.area}</span>}
                                         </span>
                                     ) : (
                                         <span class="text-gray-500">{copy.departureDayLabel}</span>
                                     )}
                                 </div>
+                                {day.lodge?.images?.length ? (
+                                    <div class="-mx-5 mt-3 flex snap-x gap-2 overflow-x-auto px-5 pb-1">
+                                        {day.lodge.images.map((src) => (
+                                            <img src={src} alt={day.lodge!.name} loading="lazy" decoding="async" class="h-28 w-40 shrink-0 snap-start rounded-lg object-cover sm:h-32 sm:w-48" />
+                                        ))}
+                                    </div>
+                                ) : null}
                             </div>
                         </div>
                     ))}
