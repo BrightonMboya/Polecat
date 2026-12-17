@@ -3,11 +3,16 @@
  * The journal index. Lives at /blogs/ because that is where it lived on the
  * old WordPress site — the old paginated variants (/blogs/page/2/ and so on)
  * canonicalised to this URL, so there is nothing to preserve there.
+ *
+ * Laid out after the journal on ~/web/mufasa_new, at the client's request: a
+ * dark heading band, underlined category tabs, the newest post as a wide lead
+ * story, the grid, and a way to get in touch at the foot.
  */
 import Layout from '../../layouts/Layout.astro'
 import Header from '../../components/Header.astro'
 import Footer from '../../components/Footer.astro'
 import PostCard from '../../components/PostCard.astro'
+import JournalContact from '../../components/JournalContact.astro'
 import { SITE } from '../../config'
 import { getCategories, getPosts } from '../../content/journal'
 
@@ -37,28 +42,34 @@ const pageSchema = {
 >
     <Header />
     <main>
-        <section class="gutter flex flex-col items-center bg-cream pt-16 pb-14 lg:pt-20 lg:pb-16">
-            <div class="shell flex max-w-200 flex-col items-center gap-3">
-                <h1
-                    class="font-display text-center text-[40px] leading-[1.18] font-light text-ink lg:text-[56px] lg:leading-17"
-                >
+        <section class="gutter flex flex-col items-center bg-primary pt-16 pb-14 lg:pt-24 lg:pb-18">
+            <div class="shell flex flex-col items-start gap-4">
+                <p class="text-[11px] leading-3.5 font-medium tracking-[0.28em] text-gold uppercase">
                     Journal
+                </p>
+                <h1
+                    class="font-display text-[40px] leading-[1.15] font-light text-white lg:text-[60px] lg:leading-[1.1]"
+                >
+                    Field notes from Tanzania
                 </h1>
-                <p class="pt-2 text-center text-[17px] leading-7.75 text-muted">
-                    Guides to the places we travel, written by the people who guide them.
+                <p class="max-w-160 pt-1 text-[17px] leading-7.75 text-sage">
+                    Guides to the places we travel, written by the people who guide them — safari
+                    planning, Kilimanjaro, Zanzibar and the small details that make a trip.
                 </p>
             </div>
+        </section>
 
+        <section class="gutter flex flex-col items-center bg-cream pt-12 pb-20 lg:pt-14 lg:pb-28">
             {/* Filters the cards below in place rather than linking anywhere.
                 The choice is mirrored in ?category= so it survives a reload and
                 so a post's category link can land here pre-filtered. */}
             <div
-                class="flex flex-wrap items-center justify-center gap-2.5 pt-9"
+                class="shell flex flex-wrap items-center gap-x-8 gap-y-3 pb-10 lg:gap-x-10 lg:pb-12"
                 role="group"
                 aria-label="Filter the journal by category"
                 data-journal-filters
             >
-                <button type="button" aria-pressed="true" data-filter="" class="cursor-pointer border border-line px-5 py-2.5 text-[11px] leading-4 font-medium tracking-[0.18em] text-muted uppercase transition-colors hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white">
+                <button type="button" aria-pressed="true" data-filter="" class="cursor-pointer border-b-2 border-transparent pb-2 text-[12px] leading-4 font-medium tracking-[0.16em] text-muted uppercase transition-colors hover:text-ink aria-pressed:border-primary aria-pressed:text-ink">
                     All Notes
                 </button>
                 {
@@ -67,20 +78,18 @@ const pageSchema = {
                             type="button"
                             aria-pressed="false"
                             data-filter={category.slug}
-                            class="cursor-pointer border border-line px-5 py-2.5 text-[11px] leading-4 font-medium tracking-[0.18em] text-muted uppercase transition-colors hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
+                            class="cursor-pointer border-b-2 border-transparent pb-2 text-[12px] leading-4 font-medium tracking-[0.16em] text-muted uppercase transition-colors hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
                         >
                             {category.label}
                         </button>
                     ))
                 }
             </div>
-        </section>
 
-        <section class="gutter flex flex-col items-center bg-cream pb-20 lg:pb-28">
-            <ul data-journal-posts class="shell grid grid-cols-1 gap-6.5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-journal-posts class="shell grid grid-cols-1 gap-6.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
                 {
                     posts.map((post, index) => (
-                        <PostCard post={post} loading={index < 3 ? 'eager' : 'lazy'} />
+                        <PostCard post={post} featured={index === 0} loading={index < 4 ? 'eager' : 'lazy'} />
                     ))
                 }
             </ul>
@@ -88,6 +97,8 @@ const pageSchema = {
                 No notes here yet — new ones are on the way.
             </p>
         </section>
+
+        <JournalContact />
     </main>
     <Footer />
 </Layout>

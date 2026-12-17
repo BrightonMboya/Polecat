@@ -1,0 +1,80 @@
+---
+/**
+ * The "get in touch" band that closes /blogs/ and every journal post, after
+ * the Enquiry block that ends the journal pages on ~/web/mufasa_new. Three
+ * ways forward from a post: the planner, the itineraries, or a person —
+ * WhatsApp, email or a call. The details come from CONTACT, so a changed
+ * number changes here too.
+ */
+import { CONTACT, whatsappLink } from '../config'
+
+interface Props {
+    /** Carried into the WhatsApp greeting, so the inbox knows what was being read. */
+    topic?: string
+}
+
+const { topic } = Astro.props
+const whatsapp = whatsappLink(
+    topic
+        ? `Hello Polecat Safaris — I was reading "${topic}" and would like to plan a safari.`
+        : 'Hello Polecat Safaris — I would like to plan a safari.'
+)
+const contacts = [
+    { label: 'WhatsApp', value: CONTACT.phone, href: whatsapp, external: true },
+    { label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}`, external: false },
+    { label: 'Call', value: CONTACT.phone, href: CONTACT.phoneHref, external: false },
+]
+---
+
+<section id="get-in-touch" class="gutter flex scroll-mt-8 flex-col items-center bg-primary pt-16 pb-16 lg:pt-22 lg:pb-22">
+    <div class="shell flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+        <div class="flex max-w-150 flex-col items-start gap-4">
+            <p class="text-[11px] leading-3.5 font-medium tracking-[0.28em] text-gold uppercase">
+                Get In Touch
+            </p>
+            <h2 class="font-display text-[32px] leading-[1.2] font-light text-white lg:text-[44px] lg:leading-13.5">
+                Turn what you have read into a journey
+            </h2>
+            <p class="text-[16px] leading-7.25 text-sage">
+                Every safari we plan is private: your own guide, your own vehicle and days built
+                around you. Tell us what you have in mind, or speak to us directly — a guide in
+                Arusha replies personally within one working day.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5 pt-3">
+                <a
+                    href="/enquire/"
+                    class="flex items-center justify-center bg-white px-8 py-3.75 text-[12px] leading-4 font-medium tracking-[0.2em] text-primary uppercase transition-colors hover:bg-cream"
+                >
+                    Make An Enquiry
+                </a>
+                <a
+                    href="/safari-packages/"
+                    class="flex items-center justify-center border border-white/40 px-8 py-3.75 text-[12px] leading-4 font-medium tracking-[0.2em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-primary"
+                >
+                    See All Itineraries
+                </a>
+            </div>
+        </div>
+
+        <ul class="flex w-full flex-col gap-1 lg:max-w-105">
+            {
+                contacts.map((item) => (
+                    <li>
+                        <a
+                            href={item.href}
+                            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                            class="group flex items-baseline justify-between gap-6 py-3"
+                        >
+                            <span class="text-[11px] leading-3.5 font-medium tracking-[0.22em] text-gold uppercase">
+                                {item.label}
+                            </span>
+                            <span class="text-right text-[16px] leading-6 text-white transition-colors group-hover:text-gold">
+                                {item.value}
+                            </span>
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>

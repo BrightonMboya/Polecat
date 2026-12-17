@@ -11,9 +11,10 @@
  * Fourteen of them — the calving, migration and fly-in safaris — arrived
  * together on 2026-10-22. Where a document contradicted itself, the
  * day-by-day won over the lodge table and the operator still has to confirm
- * it. Four carry no rate and quote "on request": the 12-Day Ultimate Great Migration,
- * the 5-Day Fly-In Migration from Zanzibar, the 6-Day Tanzania Fly-In Luxury
- * and the 7-Day Luxury Fly-In from Zanzibar.
+ * it. Three carry no rate and quote "on request": the 5-Day Fly-In Migration
+ * from Zanzibar, the 6-Day Tanzania Fly-In Luxury and the 7-Day Luxury Fly-In
+ * from Zanzibar. The 12-Day Ultimate Great Migration was priced afterwards by
+ * the operator, on 2026-12-16.
  *
  * Three things are still outstanding and are marked where they occur:
  *   - The 8-Day Tanzania Family Safari came to us without a rate, so it quotes
@@ -52,8 +53,8 @@ export interface PriceLine {
  * price, the duration and the age limits — so an add-on's rate lives in one
  * place and cannot drift between the ten itineraries that offer it. `price`
  * and `note` override the catalogue for this day only, which is how the
- * operator's own itinerary wording survives ("Sundowners at Hole 16 — US$ 50
- * pp"): the row still links to the catalogue entry, but says what they said.
+ * operator's own itinerary wording survives ("Two hours at the Dolly Estate —
+ * US$ 150 pp"): the row still links to the catalogue entry, but says what they said.
  *
  * A bare string is for a one-off with no catalogue entry — polo chukkas, a
  * Stone Town walking tour, a dhow cruise. Nothing there needs a price row.
@@ -584,7 +585,8 @@ export const PACKAGES: SafariPackage[] = [
         priceLines: [
             { label: 'Scheduled bush flight to the Serengeti', amount: 'Included' },
             { label: 'Guided wildlife walk on arrival', amount: 'Complimentary' },
-            { label: 'Riding, polo and Hole 16 sundowners', amount: 'On request' },
+            { label: 'Hole 16 sundowners', amount: 'US$ 80 pp' },
+            { label: 'Riding and polo', amount: 'On request' },
             { label: 'Single supplement', amount: 'On request' },
         ],
         priceNote:
@@ -944,7 +946,7 @@ export const PACKAGES: SafariPackage[] = [
         priceUnit: 'Per person sharing',
         priceLines: [
             { label: 'Serengeti to Zanzibar flight', amount: 'Included' },
-            { label: 'Sunrise hot air balloon safari', amount: 'On request' },
+            { label: 'Sunrise hot air balloon safari', amount: 'US$ 590 pp' },
             { label: 'Extra nights in Zanzibar', amount: 'On request' },
             { label: 'Single supplement', amount: 'On request' },
         ],
@@ -1153,7 +1155,7 @@ export const PACKAGES: SafariPackage[] = [
         priceUnit: 'Per person sharing',
         priceLines: [
             { label: 'One-hour guided wildlife walk', amount: 'Complimentary' },
-            { label: 'Sundowners at Hole 16, Kilimanjaro Golf Course', amount: 'US$ 50 pp' },
+            { label: 'Sundowners at Hole 16, Kilimanjaro Golf Course', amount: 'US$ 80 pp' },
             { label: 'Two-hour horse riding experience', amount: 'US$ 150 pp' },
             { label: 'Single supplement', amount: 'On request' },
         ],
@@ -1202,7 +1204,7 @@ export const PACKAGES: SafariPackage[] = [
                     'Dinner is a welcome dinner, and the evening is otherwise yours. The guided wildlife walk is complimentary if you would rather move than sit.',
                 ],
                 optional: [
-                    { addon: 'sundowner', price: 'US$ 50 pp', note: 'at Hole 16, Kilimanjaro Golf Course' },
+                    { addon: 'sundowner', note: 'at Hole 16, Kilimanjaro Golf Course' },
                     'A one-hour guided wildlife walk — complimentary',
                     { addon: 'horse-riding', price: 'US$ 150 pp', note: 'two hours, at the Dolly Estate' },
                 ],
@@ -1379,7 +1381,7 @@ export const PACKAGES: SafariPackage[] = [
         duration: '6 Days / 5 Nights',
         days: 6,
         nights: 5,
-        price: 'From US$ 2,975 pp',
+        price: 'From US$ 6,306 pp',
         image: '/images/family-deck-viewpoint-1400.webp',
         imageSrcset:
             '/images/family-deck-viewpoint-900.webp 900w, /images/family-deck-viewpoint-1400.webp 1400w',
@@ -1388,14 +1390,14 @@ export const PACKAGES: SafariPackage[] = [
             'A family of four leaning on a lodge railing, the parents and children pointing out something in the bush below',
         summary:
             'The northern circuit at a pace that works with children: Tarangire, a day through to the Serengeti, a full day on the crater floor, and a last morning cycling to the Lake Manyara shore with Mto wa Mbu.',
-        priceFrom: 'US$ 2,975',
+        priceFrom: 'US$ 6,306',
         priceUnit: 'Per person sharing',
         priceLines: [
             { label: 'Child rates', amount: 'On request' },
             { label: 'Single supplement', amount: 'On request' },
         ],
         priceNote:
-            'The shortest of the family itineraries and the least expensive, which is what makes it the usual first safari. Child rates depend on ages and on which lodges have family rooms for your dates.',
+            'The shortest of the family itineraries, which is what makes it the usual first safari. Child rates depend on ages and on which lodges have family rooms for your dates.',
         bestTime: 'June – October & December – March',
         highlights: [
             'Tanzania’s four best-known northern parks in five nights',
@@ -4017,8 +4019,7 @@ export const PACKAGES: SafariPackage[] = [
         duration: '12 Days / 11 Nights',
         days: 12,
         nights: 11,
-        /* The operator's document carries no rate. */
-        price: 'Price on request',
+        price: 'From US$ 6,522 pp',
         image: '/images/hero-sundowner-baobab-1400.webp',
         imageSrcset:
             '/images/hero-sundowner-baobab-900.webp 900w, /images/hero-sundowner-baobab-1400.webp 1400w, /images/hero-sundowner-baobab-1920.webp 1920w',
@@ -4026,11 +4027,14 @@ export const PACKAGES: SafariPackage[] = [
             'Guests on cushions and rugs beneath a great baobab, drinks laid out on a camp table as the sky turns orange',
         summary:
             'Eleven nights following the migration from Lake Natron to the Mara River, then south through the central Serengeti to the crater — with the Hadzabe and Datoga at Lake Eyasi, Lake Manyara, and the Materuni waterfall and Kikuletwa hot springs at the end.',
-        priceFrom: 'On request',
+        priceFrom: 'US$ 6,522',
         priceUnit: 'Per person sharing',
-        priceLines: [],
+        priceLines: [
+            { label: 'Child rates', amount: 'On request' },
+            { label: 'Single supplement', amount: 'On request' },
+        ],
         priceNote:
-            'The rate for this itinerary is being confirmed and is not published here. Ask us and we will quote it against your dates and your party.',
+            'July to October is the window for the Mara River crossings, and this itinerary is built around it. The rate moves with the season and with which of the listed lodges have space for your dates.',
         bestTime: 'July – October',
         highlights: [
             'Follows the migration from Lake Natron to the northern Serengeti',

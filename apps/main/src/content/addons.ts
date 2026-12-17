@@ -20,9 +20,11 @@
  *
  *   2. `price` never guesses. Four of the fourteen arrived without a figure —
  *      balloon, night game drive, walking safari and, in its own document,
- *      horse riding — and those read "On request" until the operator gives us
- *      one. The horse-riding rate below is the operator's own, taken from the
- *      9-Day Romantic Luxury Safari document rather than from the add-on one.
+ *      horse riding. The horse-riding rate below is the operator's own, taken
+ *      from the 9-Day Romantic Luxury Safari document rather than from the
+ *      add-on one. On 2026-12-16 the operator set the balloon (US$ 590), night
+ *      game drive (US$ 250), walking safari (US$ 50), Olduvai (US$ 60),
+ *      sundowner (US$ 80) and Maasai boma (US$ 20) rates directly.
  *      Where a document quoted a range, the low end becomes a "From" and the
  *      quote settles the rest; the luxury and multi-day tiers are a
  *      conversation with a consultant, not a row on a web page.
@@ -108,7 +110,7 @@ export const ADDONS: readonly Addon[] = [
         line: 'A sunrise flight over the plains, then a champagne breakfast under an acacia.',
         where: 'Central & southern Serengeti, Tarangire',
         duration: '3–4 hours, pre-dawn pick-up',
-        price: 'On request',
+        price: 'US$ 590 pp',
         who: 'Ages 7+ · about 120 kg per person',
         bestTime:
             'June–October for the migration in the north and Tarangire at its driest; December–March over the calving grounds at Ndutu.',
@@ -130,12 +132,13 @@ export const ADDONS: readonly Addon[] = [
     },
     {
         slug: 'night-game-drive',
-        image: { base: 'addon-night-game-drive', widths: [900, 1024], alt: 'The view over the bonnet of a safari vehicle driving a bush track at dusk, the trees lit orange by its lamps' },
+        /* From the client, 2026-12-16. */
+        image: { base: 'addon-night-leopard', widths: [900, 1600], alt: 'A leopard crouched at the edge of a waterhole at night, lit by a spotlight, drinking, its reflection in the black water' },
         name: 'Night game drive',
         line: 'Two or three hours after sunset with a spotlight, for the animals the day never shows you.',
         where: 'Lake Manyara and Tarangire only',
         duration: '2–3 hours, starting just after sunset',
-        price: 'On request',
+        price: 'US$ 250 pp',
         bestTime: 'Year-round. Take a warm jacket — the bush gets cold after dark.',
         body: [
             'Only two parks in the north permit driving after dark, and both are on these itineraries. You go out in an open vehicle with your guide and a spotlight operator, and the cast changes completely: civets, genets, porcupines, bush babies, hippos out of the water and grazing, and the predators that spend the day asleep under a bush.',
@@ -159,7 +162,7 @@ export const ADDONS: readonly Addon[] = [
         line: 'The same ground as the animals, on foot, with an armed ranger and a naturalist.',
         where: 'Arusha NP, Ngorongoro highlands, Tarangire, select Serengeti areas',
         duration: '2–4 hours over uneven ground',
-        price: 'On request',
+        price: 'US$ 50 pp',
         who: 'Ages 8+ · moderate fitness',
         bestTime: 'Dry season, when the grass is short and the tracks are readable.',
         body: [
@@ -223,7 +226,7 @@ export const ADDONS: readonly Addon[] = [
         line: 'Chairs, a small fire and a drink at a spot your guide has picked, as the light goes.',
         where: 'Serengeti, Tarangire, Ngorongoro crater rim',
         duration: 'The last hour of the afternoon drive',
-        price: 'From US$ 50 pp',
+        price: 'US$ 80 pp',
         bestTime:
             'Any day of the year. The dry season gives the cleanest gold; the green season gives you storm clouds.',
         body: [
@@ -278,7 +281,7 @@ export const ADDONS: readonly Addon[] = [
         line: 'The Leakeys’ dig, the 1.75-million-year-old skull, and a museum on the rim of the gorge.',
         where: 'On the Ngorongoro–Serengeti drive',
         duration: 'A stop of an hour or so, on the way through',
-        price: 'US$ 35–40 pp',
+        price: 'US$ 60 pp',
         priceNote: 'On top of the Ngorongoro Conservation Area fees you are already paying.',
         bestTime:
             'June–October, when the roads are dry and the geology is not hidden by foliage.',
@@ -432,7 +435,8 @@ export const ADDONS: readonly Addon[] = [
     },
     {
         slug: 'horse-riding',
-        image: { base: 'hero-horseback-sunset', widths: [900, 1600], alt: 'Two riders on a white and a bay horse stopped side by side on open grassland, watching the sun go down' },
+        /* From the client, 2026-12-16. */
+        image: { base: 'addon-horse-riding', widths: [900, 1600], alt: 'Five riders on bay and chestnut horses stopped in a green meadow, forested hills and a big blue sky behind them' },
         name: 'Horse riding',
         line: 'Out among the plains game on horseback, which lets you get closer than a vehicle does.',
         where: 'Dolly Estate (Arusha & Kilimanjaro), Manyara Ranch',

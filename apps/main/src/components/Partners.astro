@@ -1,8 +1,9 @@
 ---
 /**
- * Members and partners: a centred label, then the four platform logos in one
- * row split by hairlines, each linking to the live listing. Laid out as the
- * Reviews block on ~/web/mufasa_new; stacks with horizontal rules on phones.
+ * Members and partners: a centred label, then the platform and association
+ * logos in one row, each linking to the live listing
+ * (unlinked where PARTNERS has no `href` for it yet). Laid out as the
+ * Reviews block on ~/web/mufasa_new, without its hairline dividers; stacks on phones.
  */
 import { PARTNERS } from '../content/home'
 ---
@@ -17,14 +18,26 @@ import { PARTNERS } from '../content/home'
 
         <ul class="flex flex-col sm:flex-row sm:flex-wrap">
             {
-                PARTNERS.items.map((item) => (
-                    <li class="border-line not-first:border-t sm:min-w-45 sm:flex-1 sm:not-first:border-t-0 sm:not-first:border-l">
-                        <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Read our reviews on ${item.name}`}
-                            class="group flex flex-col items-center gap-4.5 px-4 py-6 text-center transition-transform duration-300 hover:-translate-y-0.75 lg:px-8 lg:py-10"
+                PARTNERS.items.map((item) => {
+                    const Tag = item.href ? 'a' : 'div'
+                    const cta = item.cta ?? 'Read reviews →'
+                    return (
+                    <li class="sm:min-w-45 sm:flex-1">
+                        <Tag
+                            {...(item.href
+                                ? {
+                                      href: item.href,
+                                      target: '_blank',
+                                      rel: 'noopener noreferrer',
+                                      'aria-label': item.cta
+                                          ? `${item.name}: ${cta.replace(/\s*→$/, '')}`
+                                          : `Read our reviews on ${item.name}`,
+                                  }
+                                : {})}
+                            class:list={[
+                                'group flex flex-col items-center gap-4.5 px-4 py-6 text-center lg:px-8 lg:py-10',
+                                item.href && 'transition-transform duration-300 hover:-translate-y-0.75',
+                            ]}
                         >
                             {/* A fixed 52px slot whatever it holds, so the
                                 links line up across the row. */}
@@ -44,11 +57,12 @@ import { PARTNERS } from '../content/home'
                                 />
                             </span>
                             <span class="text-[12px] leading-4 tracking-[0.12em] text-primary uppercase">
-                                Read reviews →
+                                {cta}
                             </span>
-                        </a>
+                        </Tag>
                     </li>
-                ))
+                    )
+                })
             }
         </ul>
     </div>

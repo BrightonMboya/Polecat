@@ -40,6 +40,18 @@ const PRINCIPLES = [
 ]
 
 /*
+ * The team, from the operator's own portraits (2026-12-16), in the order and
+ * with the roles they gave. Each photo is cropped 3:4 from the original by
+ * hand, a little above centre so the heads sit clear of the top edge.
+ */
+const TEAM = [
+    { name: 'Brayan', role: 'Transfers', image: '/images/team-brayan.webp' },
+    { name: 'Aneth', role: 'Sales', image: '/images/team-aneth.webp' },
+    { name: 'Edward', role: 'Sales', image: '/images/team-edward.webp' },
+    { name: 'Collins', role: 'Logistics', image: '/images/team-collins.webp' },
+]
+
+/*
  * The shape of this section follows the "beyond the journey" band on
  * ~/web/atlas — schooling for young Tanzanians, illustrated with the same
  * photograph. Nothing else is borrowed. Atlas runs a *named* initiative
@@ -66,28 +78,29 @@ const pageSchema = {
 }
 
 /*
- * The intro photograph is one of the package images and ships at the same
- * three widths they do. Here it is half the shell on a wide screen and the
- * full column below that.
+ * The intro photograph is the operator's own (2026-12-16): one of their
+ * branded vehicles, a guest on the bonnet and her guide. It ships at the
+ * same three widths as the package images — half the shell on a wide
+ * screen and the full column below that.
  */
 const INTRO_SRCSET =
-    '/images/family-walk-maasai-guide-900.webp 900w, /images/family-walk-maasai-guide-1400.webp 1400w, /images/family-walk-maasai-guide-1920.webp 1920w'
+    '/images/about-polecat-vehicle-900.webp 900w, /images/about-polecat-vehicle-1400.webp 1400w, /images/about-polecat-vehicle-1920.webp 1920w'
 const INTRO_SIZES = '(min-width: 1024px) 636px, calc(100vw - 48px)'
 ---
 
 <Layout
     title="About Us | Private, tailor-made safaris from Arusha | Polecat Safaris"
     description="African Polecat Safaris designs private, tailor-made journeys through northern Tanzania, Kilimanjaro and Zanzibar from Arusha, with our own expert guides, our own vehicles, and every detail arranged around you."
-    preloadImage="/images/family-walk-maasai-guide-1400.webp"
+    preloadImage="/images/about-polecat-vehicle-1400.webp"
     preloadImageSrcset={INTRO_SRCSET}
     preloadImageSizes={INTRO_SIZES}
     pageSchema={pageSchema}
 >
     <Header />
     <main>
-        {/* Page head. Copy left, photograph right — a family out on foot with
-            their guide and Maasai companions. The page is about who runs the
-            safaris, so the image is people rather than an empty vehicle. */}
+        {/* Page head. Copy left, photograph right — a guest and her guide
+            beside one of the operator's own vehicles. The page is about who
+            runs the safaris, so the image is their people and their car. */}
         <section class="gutter flex flex-col items-center bg-cream pt-14 pb-16 lg:pt-20 lg:pb-24">
             <div
                 class="shell flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16"
@@ -138,12 +151,12 @@ const INTRO_SIZES = '(min-width: 1024px) 636px, calc(100vw - 48px)'
                 </div>
 
                 <img
-                    src="/images/family-walk-maasai-guide-1400.webp"
+                    src="/images/about-polecat-vehicle-1400.webp"
                     srcset={INTRO_SRCSET}
                     sizes={INTRO_SIZES}
-                    alt="A grandfather and his granddaughter out on foot with their guide and two Maasai men, zebra grazing on the plain behind them"
+                    alt="A guest with binoculars sitting on the bonnet of a Polecat Safaris Land Cruiser, her guide standing beside it with a camera, green hills behind"
                     width="1400"
-                    height="1001"
+                    height="933"
                     fetchpriority="high"
                     decoding="async"
                     class="aspect-[3/2] w-full min-w-0 object-cover lg:w-1/2"
@@ -208,6 +221,38 @@ const INTRO_SIZES = '(min-width: 1024px) 636px, calc(100vw - 48px)'
                                 {principle.heading}
                             </h3>
                             <p class="text-[15px] leading-6.75 text-muted">{principle.body}</p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+
+        {/* The team. Four across on a wide screen, two on a phone. */}
+        <section id="team" class="gutter flex scroll-mt-8 flex-col items-center bg-white pt-18 pb-18 lg:pt-24 lg:pb-24">
+            <SectionHeading
+                eyebrow="Our Team"
+                heading="The people behind your safari"
+                body="The team in Arusha who answer your first message, arrange every transfer and keep the journey running on the ground."
+            />
+            <ul class="shell mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:mt-12 lg:grid-cols-4 lg:gap-x-6">
+                {
+                    TEAM.map((person) => (
+                        <li class="flex flex-col">
+                            <img
+                                src={person.image}
+                                alt={`${person.name}, ${person.role.toLowerCase()}, in a Polecat Safaris polo shirt`}
+                                width="600"
+                                height="800"
+                                loading="lazy"
+                                decoding="async"
+                                class="aspect-[3/4] w-full object-cover"
+                            />
+                            <h3 class="font-display pt-4 text-[24px] leading-8 text-ink lg:text-[27px] lg:leading-9">
+                                {person.name}
+                            </h3>
+                            <p class="pt-1 text-[11px] leading-3.5 font-medium tracking-[0.28em] text-primary uppercase">
+                                {person.role}
+                            </p>
                         </li>
                     ))
                 }

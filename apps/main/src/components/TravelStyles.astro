@@ -49,10 +49,11 @@ const COPY_SCRIM = fade('0deg', 0.64)
         therefore means re-cropping — the last two images are 3:2, the rest
         3:4.
 
-        The grid is held to 56rem, not the 1336px shell: at full shell width
-        each card was about half as big again as the reference's, which sets
-        this band noticeably narrower than the rest of its page. */}
-    <ul class="mx-auto mt-10 grid w-full max-w-[56rem] grid-cols-1 gap-3.5 sm:grid-cols-2 lg:mt-13 lg:grid-cols-6">
+        The grid is held to 72rem, not the 1336px shell. It was 56rem, after
+        the reference, until the client asked for the band to be wider
+        (2026-12-16); at the full shell width the portrait cards would stand
+        taller than a laptop screen. */}
+    <ul class="mx-auto mt-10 grid w-full max-w-[72rem] grid-cols-1 gap-3.5 sm:grid-cols-2 lg:mt-13 lg:grid-cols-6">
         {
             TRAVEL_STYLES.items.map((style, index) => {
                 const wide = index >= 3

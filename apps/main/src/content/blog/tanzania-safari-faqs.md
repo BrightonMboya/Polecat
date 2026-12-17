@@ -81,7 +81,7 @@ tags:
 
 <p><strong>Do not operate a drone unless you have obtained the appropriate permits and authorisation from the relevant authorities.</strong></p>
 
-<p>If you are considering bringing a drone, please discuss this with us before your safari so we can advise you on the requirements.</p>
+<p>If you are considering bringing a drone, please discuss this with us before your safari so we can advise you on the requirements. Our guide to <a href="/can-you-fly-a-drone-in-tanzania/">flying a drone in Tanzania</a> covers the permits and the national park rules in detail.</p>
 
 <h2>Are single-use plastics allowed in Tanzania?</h2>
 
@@ -143,7 +143,7 @@ tags:
 
 <p>The appropriate amount depends on the length and style of your safari, the size of your group and the service provided.</p>
 
-<p>Your Polecat Safaris consultant can provide <strong>current tipping guidance</strong> before your journey.</p>
+<p>Your Polecat Safaris consultant can provide <strong>current tipping guidance</strong> before your journey, and our <a href="/tipping-in-tanzania/">guide to tipping in Tanzania</a> sets out suggested amounts for guides, lodge staff, Kilimanjaro crews and Zanzibar.</p>
 
 <h2>What happens if I need help during my safari?</h2>
 

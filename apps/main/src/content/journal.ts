@@ -6,6 +6,8 @@
  * chips show them. A post must use one of these slugs; the content schema
  * enforces it.
  */
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { CATEGORIES } from './categories'
 
@@ -55,4 +57,22 @@ export function relatedPosts(post: Post, all: Post[], limit = 3): Post[] {
         p.data.categories.some((c) => post.data.categories.includes(c))
     )
     return [...sameCategory, ...others.filter((p) => !sameCategory.includes(p))].slice(0, limit)
+}
+
+/*
+ * Post photographs are 1600px wide, but most places show them far smaller: a
+ * home-page thumbnail is 200px, a journal card about 400px. Beside each
+ * `<slug>-hero.webp` sit `-hero-600.webp` and `-hero-900.webp`, cut once from
+ * the same photograph, so the browser can fetch the size it will draw. A
+ * hero without both copies gets no srcset and the 1600px file is used as
+ * before, so a new post never points at a missing file.
+ */
+const HERO_WIDTHS = [600, 900]
+
+export function heroSrcset(src?: string): string | undefined {
+    if (!src?.endsWith('-hero.webp')) return undefined
+    const base = src.slice(0, -'.webp'.length)
+    const copies = HERO_WIDTHS.map((w) => `${base}-${w}.webp`)
+    if (!copies.every((path) => existsSync(join(process.cwd(), 'public', path)))) return undefined
+    return [...copies.map((path, i) => `${path} ${HERO_WIDTHS[i]}w`), `${src} 1600w`].join(', ')
 }

@@ -38,7 +38,7 @@ const TRIP_TYPES = [
 ]
 
 /* Up to US$ 3k covers the treks and the shortest safaris; the catalogue's
-   safaris run from about US$ 3k to 6.3k pp. */
+   safaris run from about US$ 3.4k to 7.5k pp. */
 const BUDGETS = [
     { value: 'under-3k', label: 'Under $3k pp' },
     { value: '3k-5k', label: '$3k–5k pp' },
@@ -103,7 +103,10 @@ const presetOptions: Record<string, readonly { value: string }[]> = {
 }
 /* The Kenya and Rwanda destination cards preset nothing — the planner has no
    country step — but their name still reaches the inbox as the intent, and
-   their `tripHints` replace the Tanzania hints on the trip step. */
+   their `tripHints` replace the Tanzania hints on the trip step. The trip
+   types they give no hint for (Kilimanjaro, Zanzibar) are Tanzania-only and
+   are hidden; their `notice` says the trip is priced on request; and the
+   copy that promises "a guide in Arusha" is swapped for a neutral line. */
 const countryPlans = DESTINATIONS.items.flatMap((country) => {
     if (!country.slug) return []
     for (const trip of Object.keys(country.tripHints ?? {})) {
@@ -111,7 +114,15 @@ const countryPlans = DESTINATIONS.items.flatMap((country) => {
             throw new Error(`Destination "${country.slug}" has a hint for trip "${trip}", which /enquire/ does not offer.`)
         }
     }
-    return [{ slug: country.slug, title: country.name, preset: undefined, tripHints: country.tripHints }]
+    return [
+        {
+            slug: country.slug,
+            title: country.name,
+            preset: undefined,
+            tripHints: country.tripHints,
+            notice: country.notice,
+        },
+    ]
 })
 const plans = Object.fromEntries(
     [...TRAVEL_STYLES.items, ...EXPERIENCES.items, ...countryPlans, ZANZIBAR_PLAN].map((style, index, all) => {
@@ -128,6 +139,7 @@ const plans = Object.fromEntries(
             }
         }
         const hints = 'tripHints' in style ? style.tripHints : undefined
+        const country = countryPlans.some((plan) => plan.slug === style.slug)
         return [
             style.slug,
             {
@@ -135,6 +147,8 @@ const plans = Object.fromEntries(
                 answers: style.preset ?? {},
                 hints: hints ?? {},
                 legs: LEG_PLANS.includes(style.slug),
+                country,
+                notice: 'notice' in style ? (style.notice ?? null) : null,
             },
         ]
     })
@@ -233,7 +247,7 @@ const input =
     <Header />
     <main data-planner>
         <section class="gutter flex flex-col items-center bg-cream pt-12 pb-16 lg:pt-18 lg:pb-22">
-            <h1 class="sr-only">Plan your Tanzania safari</h1>
+            <h1 class="sr-only" data-page-title>Plan your Tanzania safari</h1>
             <div class="w-full max-w-190">
                 <div class="border border-line bg-white p-6 sm:p-10">
                     {/* Filled in by the script when the visitor came from an
@@ -247,6 +261,12 @@ const input =
                             class="text-ink underline underline-offset-4 hover:text-primary"
                             href="/safari-packages/"></a>
                     </p>
+                    {/* Filled in by the script for a ?plan= country with no
+                        itineraries on the site (Kenya, Rwanda). */}
+                    <p
+                        class="mb-6 hidden border-l-2 border-primary bg-cream py-3 pr-4 pl-4 text-[14px] leading-6 text-muted"
+                        data-notice
+                    ></p>
 
                     <div data-progress>
                         <div
@@ -483,7 +503,7 @@ const input =
                             <legend class="font-display text-[28px] leading-9 text-ink lg:text-[32px]">
                                 Almost done
                             </legend>
-                            <p class="pt-1 text-[15px] leading-6 text-muted">
+                            <p class="pt-1 text-[15px] leading-6 text-muted" data-reply-line>
                                 A guide in Arusha will reply personally within one working day.
                             </p>
                             <div class="flex flex-col gap-5 pt-7">
@@ -662,7 +682,7 @@ const input =
                         >
                             Thank you — it's on its way to us.
                         </h2>
-                        <p class="pt-4 text-[16px] leading-7.5 text-muted">
+                        <p class="pt-4 text-[16px] leading-7.5 text-muted" data-thanks-line>
                             A guide in Arusha will read what you've shared and reply personally,
                             usually the same day and always within one working day.
                         </p>
@@ -718,6 +738,8 @@ const input =
         let index = 0
         let intent = null
         let source = null
+        /* The WhatsApp link offered when the form fails to send. */
+        let fallbackWhatsapp = whatsapp
 
         const labelsFor = (step) => answers[step].map((v) => optionLabels[`${step}:${v}`] ?? v)
 
@@ -846,6 +868,24 @@ const input =
             for (const [trip, hint] of Object.entries(plan.hints)) {
                 const span = form.querySelector(`[data-option="trip"][data-value="${trip}"] [data-hint]`)
                 if (span) span.textContent = hint
+            }
+            if (plan.country) {
+                form.querySelectorAll('[data-option="trip"]').forEach((button) => {
+                    if (!(button.dataset.value in plan.hints)) button.remove()
+                })
+                root.querySelector('[data-page-title]').textContent = `Plan your ${plan.label} trip`
+                fallbackWhatsapp = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                    `Hello Polecat Safaris — I would like to plan a trip to ${plan.label}.`
+                )}`
+                root.querySelector('[data-reply-line]').textContent =
+                    'Our team will reply personally within one working day.'
+                root.querySelector('[data-thanks-line]').textContent =
+                    "Our team will read what you've shared and reply personally, usually the same day and always within one working day."
+            }
+            if (plan.notice) {
+                const notice = root.querySelector('[data-notice]')
+                notice.textContent = plan.notice
+                notice.classList.remove('hidden')
             }
         }
         const itinerary = itineraries[params.get('itinerary') ?? '']
@@ -1017,7 +1057,7 @@ const input =
                 thanks.classList.add('flex')
             } catch {
                 showStatus(
-                    `That didn’t go through. Please email <a href="mailto:${email}" style="color:inherit;text-decoration:underline">${email}</a> or <a href="${whatsapp}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">message us on WhatsApp</a> instead.`,
+                    `That didn’t go through. Please email <a href="mailto:${email}" style="color:inherit;text-decoration:underline">${email}</a> or <a href="${fallbackWhatsapp}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">message us on WhatsApp</a> instead.`,
                     false
                 )
             } finally {

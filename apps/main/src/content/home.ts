@@ -38,6 +38,12 @@ export interface Destination {
      * from the Kenya card should not be offered only the Serengeti.
      */
     tripHints?: Readonly<Record<string, string>>
+    /**
+     * Shown at the top of the planner for a country with no itineraries on
+     * the site, so the visitor knows the trip is quoted on request rather than
+     * picked from the Tanzania catalogue. Only with `slug`.
+     */
+    notice?: string
     line: string
     href: string
     cta: string
@@ -187,18 +193,19 @@ export const TRAVEL_STYLES: {
             title: 'Big Five',
             blurb: 'Lion, leopard, elephant, buffalo and rhino, with the Ngorongoro Crater floor the best place to find all five.',
             image: '/images/style-big-five.webp',
-            imageAlt: 'A lioness lying in golden grass, looking straight into the lens',
+            imageAlt:
+                'A guest in a cap at a breakfast table on a lodge deck, watching a family of elephant feed in the dry grass a short way off',
             preset: { trip: ['safari'], interests: ['wildlife'] },
         },
         {
             slug: 'safari-beach',
             title: 'Safari & Beach',
             blurb: 'The parks first, then Zanzibar’s white sand, a short flight from the bush.',
-            /* Tulia Zanzibar Unique Beach Resort, Pongwe — the last stop of
-               the 8-Day Tanzania & Zanzibar Honeymoon. */
+            /* From the client, 2026-12-16. The place is not named, so the
+               alt text does not name it either. */
             image: '/images/style-safari-beach.webp',
             imageAlt:
-                'A path between palms opening onto white sand and the turquoise water off Pongwe Beach, Zanzibar, a paddleboarder out on the lagoon',
+                'A woman in a white bikini top reclining in the shallow, clear water over white sand, eyes closed in the sun',
             preset: { trip: ['combination'] },
         },
         {
@@ -218,7 +225,7 @@ export const TRAVEL_STYLES: {
             blurb: 'Bush walks with a Maasai guide, village visits and the Materuni waterfall on the slopes of Kilimanjaro.',
             image: '/images/style-adventure-culture.webp',
             imageAlt:
-                'A Maasai guide in a red shuka leaning on his staff beside a family on a bush walk, zebra grazing on the plain behind them',
+                'Five smiling travellers in safari clothes, cameras round their necks, posing arm in arm outside a thatched mud-brick house on a village visit',
             preset: { interests: ['culture'] },
         },
     ],
@@ -238,8 +245,8 @@ export const TRAVEL_STYLES: {
  * `?plan=` namespace with TRAVEL_STYLES and must not repeat one (enquire.astro
  * checks).
  *
- * The images are 3:4 portraits; exp-friends and exp-solo are cut by
- * scripts/experience-cards.py. After re-cropping, re-run
+ * The images are 3:4 portraits; exp-friends, exp-solo, exp-honeymoon and
+ * exp-family are cut by scripts/experience-cards.py. After re-cropping, re-run
  * `scripts/style-card-scrim.py --experiences` and update the gradient in
  * Experiences.astro.
  */
@@ -259,7 +266,7 @@ export const EXPERIENCES: {
             blurb: 'Shorter drives, earlier dinners and guides who are good with kids.',
             image: '/images/exp-family.webp',
             imageAlt:
-                'A camp cook lifting a grill of roasted vegetables while a small girl in a pink jacket watches from beside him',
+                'A family in safari hats standing beside their open game drive vehicle on the plains, an acacia spreading overhead',
             preset: { interests: ['family'] },
         },
         {
@@ -275,7 +282,8 @@ export const EXPERIENCES: {
             title: 'Solo',
             blurb: 'A private guide and a vehicle of your own, and nobody else’s schedule to keep.',
             image: '/images/exp-solo.webp',
-            imageAlt: 'A lone rider on horseback crossing the plains, silhouetted against a red setting sun',
+            imageAlt:
+                'A woman in a felt hat sipping coffee alone on the veranda of her tent, a coffee press beside her and the plains below in the early light',
         },
         {
             slug: 'honeymoon',
@@ -283,7 +291,7 @@ export const EXPERIENCES: {
             blurb: 'Private bush dinners, late breakfasts and the quietest camps.',
             image: '/images/exp-honeymoon.webp',
             imageAlt:
-                'A couple reading together on the bed of a tented room, a breakfast tray beside them and the bush through the open canvas',
+                'A couple seen from behind, holding hands across a small table laid with champagne on the open plains as the sun goes down',
             preset: { interests: ['honeymoon'] },
         },
     ],
@@ -328,9 +336,11 @@ export const DESTINATIONS: { eyebrow: string; heading: string; body: string; ite
                 safari: 'Masai Mara, Amboseli & Lake Naivasha',
                 combination: 'Kenya with Tanzania, Zanzibar or the mountain',
             },
-            line:'The Masai Mara, Amboseli and Lake Naivasha',
+            notice:
+                'Kenya safaris are planned to order and priced on request. Tell us what you have in mind and we will come back with a draft itinerary and a firm price.',
+            line: 'The Masai Mara, Amboseli and Lake Naivasha',
             href: '/enquire/?plan=kenya',
-            cta: 'Plan a Kenya safari',
+            cta: 'Request a Kenya safari',
             image: '/images/dest-kenya.webp',
             imageAlt: 'A herd of eland walking through tall golden grass on the Masai Mara, blue hills on the horizon behind them',
         },
@@ -341,9 +351,11 @@ export const DESTINATIONS: { eyebrow: string; heading: string; body: string; ite
                 safari: 'Mountain gorillas, golden monkeys & Akagera',
                 combination: 'The gorillas with a Tanzania safari or Zanzibar',
             },
-            line:'Mountain gorillas, golden monkeys and Akagera',
+            notice:
+                'Rwanda trips are planned to order and priced on request. Tell us what you have in mind and we will come back with a draft itinerary and a firm price.',
+            line: 'Mountain gorillas, golden monkeys and Akagera',
             href: '/enquire/?plan=rwanda',
-            cta: 'Plan a Rwanda trip',
+            cta: 'Request a Rwanda trip',
             image: '/images/dest-rwanda.webp',
             imageAlt: 'A young mountain gorilla looking over its shoulder among bright green rainforest leaves, another gorilla resting behind it',
         },
@@ -440,12 +452,24 @@ export const REVIEWS: Review[] = [
  * The logos came from mufasa_new, but none of the `href`s did: the listing
  * ids and utm_source there are King Mufasa's, and sending this operator's
  * referrals under another operator's name would credit the wrong business.
+ *
+ * ATTA (the African Travel & Tourism Association) and GetYourGuide were added
+ * on 2026-12-16, when the operator became a member. The ATTA logo is the
+ * association's own (atta.travel/assets/img/logo.svg), rasterised because the
+ * SVG wraps 23 embedded bitmaps; the GetYourGuide one is the stacked mark from
+ * their brand kit, converted from the .ai. `cta` replaces "Read reviews" where
+ * the link is a membership listing rather than reviews. No GetYourGuide
+ * listing URL has been supplied yet, so that logo is not a link — add `href`
+ * once there is one.
  */
 export const PARTNERS: {
     heading: string
     items: {
         name: string
-        href: string
+        /** The live listing. Without one the logo shows unlinked. */
+        href?: string
+        /** The line under the logo. Defaults to "Read reviews →". */
+        cta?: string
         logo: string
         logoAlt: string
         nativeWidth: number
@@ -500,6 +524,25 @@ export const PARTNERS: {
             nativeHeight: 460,
             height: 52,
             badge: true,
+        },
+        {
+            name: 'ATTA',
+            href: 'https://atta.travel/organisation/african-polecat-safaris.html',
+            cta: 'Member listing →',
+            logo: '/images/partner-atta.png',
+            logoAlt: 'ATTA — African Travel & Tourism Association',
+            nativeWidth: 260,
+            nativeHeight: 158,
+            height: 52,
+        },
+        {
+            name: 'GetYourGuide',
+            cta: 'Member',
+            logo: '/images/partner-getyourguide.svg',
+            logoAlt: 'GetYourGuide',
+            nativeWidth: 733,
+            nativeHeight: 572,
+            height: 46,
         },
     ],
 }

@@ -3,6 +3,11 @@
  * already on the site somewhere, in one place. Linked from the Company
  * column of the footer.
  *
+ * Added 2026-12-16 from a new batch of the operator's photographs: the
+ * gallery-* files (game drives, sundowners, a bush lunch, couples by the
+ * vehicles, a village visit). The about-polecat-vehicle frame is the About
+ * page photo, reused here.
+ *
  * Left out on purpose, so the page shows only what the operator shot or owns:
  *   - stand-ins: the dest-* country cards and the travel-information banner
  *     (Unsplash), the nine addon-* photos (rawpixel and Wikimedia Commons)
@@ -42,6 +47,13 @@ export const GALLERY: readonly GalleryPhoto[] = [
         alt: 'Wildebeest grazing beneath a lone acacia on the Serengeti, a safari vehicle parked beside them',
     },
     {
+        src: '/images/about-polecat-vehicle-900.webp',
+        srcset: '/images/about-polecat-vehicle-900.webp 900w, /images/about-polecat-vehicle-1400.webp 1400w, /images/about-polecat-vehicle-1920.webp 1920w',
+        width: 900,
+        height: 600,
+        alt: 'A guest with binoculars sitting on the bonnet of a Polecat Safaris Land Cruiser, her guide standing beside it with a camera, green hills behind',
+    },
+    {
         src: '/images/hero-tree-climbing-lion-900.webp',
         srcset: '/images/hero-tree-climbing-lion-900.webp 900w, /images/hero-tree-climbing-lion-1600.webp 1600w',
         width: 900,
@@ -69,6 +81,13 @@ export const GALLERY: readonly GalleryPhoto[] = [
         alt: 'Two riders on a white and a bay horse stopped side by side on open grassland, watching the sun go down',
     },
     {
+        src: '/images/gallery-couple-elephants-900.webp',
+        srcset: '/images/gallery-couple-elephants-900.webp 900w, /images/gallery-couple-elephants-1600.webp 1600w',
+        width: 900,
+        height: 600,
+        alt: 'A couple standing with their arms around each other at the edge of the grass, watching a small herd of elephants feed among the trees',
+    },
+    {
         src: '/images/hero-acacia-chairs-900.webp',
         srcset: '/images/hero-acacia-chairs-900.webp 900w, /images/hero-acacia-chairs-1400.webp 1400w, /images/hero-acacia-chairs-1920.webp 1920w',
         width: 900,
@@ -88,6 +107,13 @@ export const GALLERY: readonly GalleryPhoto[] = [
         width: 900,
         height: 600,
         alt: 'Guests on cushions and rugs beneath a great baobab, drinks laid out on a camp table as the sky turns orange',
+    },
+    {
+        src: '/images/gallery-solo-bonnet-sunset-900.webp',
+        srcset: '/images/gallery-solo-bonnet-sunset-900.webp 900w, /images/gallery-solo-bonnet-sunset-1600.webp 1600w',
+        width: 900,
+        height: 600,
+        alt: 'A woman sitting on a red Maasai cloth on the bonnet of a safari vehicle, a bottle of wine and two glasses beside her, watching the sun go down over the plains',
     },
     {
         src: '/images/family-firepit-sundowners-900.webp',
@@ -132,6 +158,13 @@ export const GALLERY: readonly GalleryPhoto[] = [
         alt: 'Guests standing with drinks around long tables laid for brunch in the shade of a baobab, a game drive vehicle parked behind them',
     },
     {
+        src: '/images/gallery-bush-lunch-shade-900.webp',
+        srcset: '/images/gallery-bush-lunch-shade-900.webp 900w, /images/gallery-bush-lunch-shade-1600.webp 1600w',
+        width: 900,
+        height: 600,
+        alt: 'A guide serving lunch to a couple at a table spread with a red Maasai cloth under a thatched shade, safari vehicles parked behind them',
+    },
+    {
         src: '/images/hero-bush-daybed-shelter-900.webp',
         srcset: '/images/hero-bush-daybed-shelter-900.webp 900w, /images/hero-bush-daybed-shelter-1600.webp 1600w',
         width: 900,
@@ -160,6 +193,19 @@ export const GALLERY: readonly GalleryPhoto[] = [
         alt: 'A couple toasting with champagne on a rocky viewpoint at sunset, two director chairs and a table laid beside them',
     },
     {
+        src: '/images/gallery-couple-vehicle-sunset-900.webp',
+        width: 900,
+        height: 675,
+        alt: 'A couple standing beside the open door of a Polecat Safaris vehicle on the open plains, the sun setting under a streaked orange sky',
+    },
+    {
+        src: '/images/gallery-couple-polecat-vehicle-900.webp',
+        srcset: '/images/gallery-couple-polecat-vehicle-900.webp 900w, /images/gallery-couple-polecat-vehicle-1200.webp 1200w',
+        width: 900,
+        height: 1200,
+        alt: 'Two travellers in hats posing either side of the spare wheels of a Polecat Safaris Land Cruiser, the sun setting behind the pop-up roof',
+    },
+    {
         src: '/images/honeymoon-festoon-dinner-900.webp',
         srcset: '/images/honeymoon-festoon-dinner-900.webp 900w, /images/honeymoon-festoon-dinner-1400.webp 1400w',
         width: 900,
@@ -174,6 +220,19 @@ export const GALLERY: readonly GalleryPhoto[] = [
         alt: 'A table laid for two on the sand at sunset, a couple in white walking hand in hand towards the water beneath a palm',
     },
     {
+        src: '/images/gallery-couple-vehicle-portrait-900.webp',
+        srcset: '/images/gallery-couple-vehicle-portrait-900.webp 900w, /images/gallery-couple-vehicle-portrait-1600.webp 1600w',
+        width: 900,
+        height: 1350,
+        alt: 'A couple standing arm in arm in front of a safari vehicle on a dirt track, a pale evening sky above them',
+    },
+    {
+        src: '/images/gallery-couple-vehicle-dusk-810.webp',
+        width: 810,
+        height: 1080,
+        alt: 'A couple embracing beside a Polecat Safaris vehicle in dry grass, the low sun just above the horizon',
+    },
+    {
         src: '/images/hero-beach-infinity-pool-900.webp',
         srcset: '/images/hero-beach-infinity-pool-900.webp 900w, /images/hero-beach-infinity-pool-1400.webp 1400w, /images/hero-beach-infinity-pool-1920.webp 1920w',
         width: 900,
@@ -186,6 +245,13 @@ export const GALLERY: readonly GalleryPhoto[] = [
         width: 900,
         height: 600,
         alt: 'A family crouched in long grass with two guides, the youngest looking through binoculars, acacias behind them',
+    },
+    {
+        src: '/images/gallery-vehicle-bonnet-guide-900.webp',
+        srcset: '/images/gallery-vehicle-bonnet-guide-900.webp 900w, /images/gallery-vehicle-bonnet-guide-1600.webp 1600w',
+        width: 900,
+        height: 600,
+        alt: 'A guest in a bucket hat sitting on the bonnet of a Polecat Safaris Land Cruiser, her guide leaning beside her, the green floor of a crater and clouded rim behind',
     },
     {
         src: '/images/family-walk-maasai-guide-900.webp',
@@ -288,6 +354,18 @@ export const GALLERY: readonly GalleryPhoto[] = [
         width: 2400,
         height: 1600,
         alt: 'Schoolchildren in uniform sitting together on a grassy hillside, listening, with the highlands behind them',
+    },
+    {
+        src: '/images/gallery-village-visit-group-900.webp',
+        width: 900,
+        height: 675,
+        alt: 'Guests in Tanzania football shirts standing in a line with women in beaded and red shuka dress in front of a thatched mud house',
+    },
+    {
+        src: '/images/gallery-village-cooking-900.webp',
+        width: 900,
+        height: 1200,
+        alt: 'A guest grinding spices at an outdoor kitchen, rows of clay pots filled with coffee beans and spices in front of her',
     },
     {
         src: '/images/packing-kit-flatlay-900.webp',

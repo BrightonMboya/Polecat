@@ -14,12 +14,16 @@ import Layout from '../layouts/Layout.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import PostCard from '../components/PostCard.astro'
+import PackageCard from '../components/PackageCard.astro'
+import JournalContact from '../components/JournalContact.astro'
 import { render } from 'astro:content'
-import { SITE } from '../config'
+import { CONTACT, SITE, whatsappLink } from '../config'
+import { PACKAGES } from '../content/packages'
 import {
     categoryLabel,
     formatDate,
     getPosts,
+    heroSrcset,
     isoDate,
     primaryCategory,
     relatedPosts,
@@ -42,8 +46,39 @@ interface Props {
 const { post, related } = Astro.props
 const { Content } = await render(post)
 const { title, description, heroImage, heroImageAlt, pubDate, updatedDate, tags } = post.data
+const heroSet = heroSrcset(heroImage)
 const category = primaryCategory(post)
 const url = new URL(`/${post.id}/`, Astro.site).href
+
+/*
+ * Readers finish a post wanting to go, so every post hands them three
+ * bookable itineraries, after the "Featured Itineraries" strip on
+ * ~/web/mufasa_new's posts. Chosen by the post's first category so a
+ * Kilimanjaro note offers climbs and a Zanzibar note offers the island;
+ * everything else gets a spread — the migration, a honeymoon, a family
+ * safari — rather than three near-identical northern loops.
+ */
+const FEATURED_BY_CATEGORY: Record<string, string[]> = {
+    trekking: ['7-day-machame-route-kilimanjaro', '8-day-lemosho-route-kilimanjaro', '6-day-marangu-route-kilimanjaro'],
+    zanzibar: [
+        '8-day-tanzania-zanzibar-honeymoon',
+        '4-day-luxury-fly-in-safari-from-zanzibar',
+        '7-day-luxury-fly-in-safari-from-zanzibar',
+    ],
+}
+const FEATURED_DEFAULT = [
+    '9-day-western-serengeti-migration-safari',
+    '6-day-tanzania-honeymoon-safari',
+    '6-day-tanzania-family-safari',
+]
+const featured = (FEATURED_BY_CATEGORY[category] ?? FEATURED_DEFAULT).map((slug) => {
+    const pkg = PACKAGES.find((p) => p.slug === slug)
+    // Fail the build rather than ship a post with a silently missing card.
+    if (!pkg) throw new Error(`Journal featured itineraries: unknown slug "${slug}"`)
+    return pkg
+})
+
+const whatsapp = whatsappLink(`Hello Polecat Safaris — I was reading "${title}" and would like to plan a safari.`)
 
 // The same shape Yoast emitted for these posts, so nothing regresses in
 // Search Console when the site changes hands.
@@ -73,6 +108,8 @@ const pageSchema = {
     title={`${title} - ${SITE.legalName}`}
     description={description}
     preloadImage={heroImage}
+    preloadImageSrcset={heroSet}
+    preloadImageSizes={heroSet && '100vw'}
     ogType="article"
     publishedTime={pubDate}
     modifiedTime={updatedDate}
@@ -81,124 +118,165 @@ const pageSchema = {
     <Header />
     <main>
         <article>
-            <header class="gutter flex flex-col items-center bg-cream pt-14 pb-10 lg:pt-18">
-                <div class="flex max-w-205 flex-col items-center gap-4">
-                    <nav
-                        class="flex flex-wrap items-center justify-center gap-2.5"
-                        aria-label="Breadcrumb"
-                    >
-                        <a
-                            href="/blogs/"
-                            class="text-[11px] leading-3.5 font-medium tracking-[0.22em] text-primary uppercase transition-colors hover:text-ink"
-                        >
-                            Journal
-                        </a>
-                        <span class="h-2.75 w-px shrink-0 bg-line" aria-hidden="true"></span>
-                        <a
-                            href={`/blogs/?category=${category}`}
-                            class="text-[11px] leading-3.5 font-medium tracking-[0.22em] text-primary uppercase transition-colors hover:text-ink"
-                        >
-                            {categoryLabel(category)}
-                        </a>
-                    </nav>
-
-                    <h1
-                        class="font-display text-center text-[34px] leading-[1.18] font-light text-ink lg:text-[52px] lg:leading-16"
-                    >
-                        {title}
-                    </h1>
-
-                    <p class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                        <time datetime={isoDate(pubDate)} class="text-[13px] leading-4 text-muted">
-                            {formatDate(pubDate)}
-                        </time>
-                        {
-                            isoDate(updatedDate) !== isoDate(pubDate) && (
-                                <>
-                                    <span class="h-3 w-px shrink-0 bg-line" aria-hidden="true" />
-                                    <span class="text-[13px] leading-4 text-muted">
-                                        Updated {formatDate(updatedDate)}
-                                    </span>
-                                </>
-                            )
-                        }
-                    </p>
-                </div>
-            </header>
-
-            {
-                heroImage && (
-                    <div class="gutter flex justify-center bg-cream">
+            {/* Full-bleed photograph with the title over its foot, after the
+                post hero on ~/web/mufasa_new. A post without a photograph
+                gets the same band in the brand green. */}
+            <header class="relative isolate flex min-h-95 items-end overflow-hidden bg-primary lg:min-h-120">
+                {
+                    heroImage && (
                         <img
                             src={heroImage}
+                            srcset={heroSet}
+                            sizes="100vw"
                             alt={heroImageAlt || ''}
                             width="1600"
                             height="900"
                             loading="eager"
                             fetchpriority="high"
                             decoding="async"
-                            class="shell aspect-[1336/620] w-full max-w-250 object-cover"
+                            class="absolute inset-0 -z-20 size-full object-cover"
                         />
+                    )
+                }
+                <div
+                    class="absolute inset-0 -z-10"
+                    style="background: linear-gradient(180deg, rgba(35,32,27,0.35) 0%, rgba(35,32,27,0.2) 40%, rgba(35,32,27,0.82) 100%)"
+                    aria-hidden="true"
+                ></div>
+                <div class="gutter w-full pt-24 pb-10 lg:pb-14">
+                    <div class="shell mx-auto flex flex-col items-start gap-4">
+                        <nav class="flex flex-wrap items-center gap-2.5" aria-label="Breadcrumb">
+                            <a
+                                href="/blogs/"
+                                class="text-[11px] leading-3.5 font-medium tracking-[0.22em] text-white/85 uppercase transition-colors hover:text-gold"
+                            >
+                                Journal
+                            </a>
+                            <span class="h-2.75 w-px shrink-0 bg-white/40" aria-hidden="true"></span>
+                            <a
+                                href={`/blogs/?category=${category}`}
+                                class="text-[11px] leading-3.5 font-medium tracking-[0.22em] text-white/85 uppercase transition-colors hover:text-gold"
+                            >
+                                {categoryLabel(category)}
+                            </a>
+                            <span class="h-2.75 w-px shrink-0 bg-white/40" aria-hidden="true"></span>
+                            <time datetime={isoDate(pubDate)} class="text-[12px] leading-3.5 text-white/85">
+                                {formatDate(pubDate)}
+                            </time>
+                            {
+                                isoDate(updatedDate) !== isoDate(pubDate) && (
+                                    <span class="text-[12px] leading-3.5 text-white/70">
+                                        · Updated {formatDate(updatedDate)}
+                                    </span>
+                                )
+                            }
+                        </nav>
+                        <h1
+                            class="font-display max-w-240 text-[34px] leading-[1.15] font-light text-balance text-white lg:text-[52px] lg:leading-[1.12]"
+                        >
+                            {title}
+                        </h1>
                     </div>
-                )
-            }
+                </div>
+            </header>
 
-            {/* The migrated WordPress body. `prose` in global.css styles it —
-                the HTML itself carries no classes. */}
-            <div class="gutter flex justify-center bg-cream pt-12 pb-16 lg:pt-16 lg:pb-20">
-                <div class="prose w-full max-w-195">
-                    <Content />
+            {/* The article and, beside it on a wide screen, a panel that stays
+                in view: the enquiry, the itineraries and a person to talk to.
+                Below `lg` the panel follows the article. */}
+            <div class="gutter flex justify-center bg-cream pt-12 pb-16 lg:pt-16 lg:pb-24">
+                <div class="shell grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20">
+                    <div class="min-w-0">
+                        {/* `prose` in global.css styles the body — the HTML
+                            itself carries no classes. */}
+                        <div class="prose max-w-195">
+                            <Content />
+                        </div>
+
+                        {
+                            tags.length > 0 && (
+                                <div class="mt-14 max-w-195">
+                                    <p class="pb-4 text-[11px] leading-3.5 font-medium tracking-[0.22em] text-primary uppercase">
+                                        Filed Under
+                                    </p>
+                                    <ul class="flex flex-wrap gap-2.5">
+                                        {tags.map((tag) => (
+                                            <li class="border border-line px-3.5 py-2 text-[12px] leading-4 text-muted">
+                                                {tag.replace(/-/g, ' ')}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )
+                        }
+                    </div>
+
+                    <aside class="lg:sticky lg:top-8 lg:self-start" aria-label="Plan your safari">
+                        <div class="flex flex-col gap-5 border border-line bg-white p-7 lg:p-8">
+                            <h2 class="font-display text-[26px] leading-8.5 font-light text-ink">
+                                Plan a safari like this
+                            </h2>
+                            <p class="text-[15px] leading-6.75 text-muted">
+                                Speak to the people who design the routes. A first conversation
+                                costs nothing, and a guide in Arusha replies within one working
+                                day.
+                            </p>
+                            <div class="flex flex-col gap-3">
+                                <a
+                                    href="/enquire/"
+                                    class="flex items-center justify-center bg-primary px-6 py-3.75 text-[12px] leading-4 font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-primary-dark"
+                                >
+                                    Make An Enquiry
+                                </a>
+                                <a
+                                    href="/safari-packages/"
+                                    class="flex items-center justify-center border border-primary px-6 py-3.75 text-[12px] leading-4 font-medium tracking-[0.2em] text-primary uppercase transition-colors hover:bg-primary hover:text-white"
+                                >
+                                    See All Itineraries
+                                </a>
+                            </div>
+
+                            <div class="flex flex-col gap-2.5 pt-3">
+                                <p class="text-[11px] leading-3.5 font-medium tracking-[0.22em] text-primary uppercase">
+                                    Contact Us
+                                </p>
+                                <a
+                                    href={whatsapp}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="text-[15px] leading-6 text-ink transition-colors hover:text-primary"
+                                >
+                                    WhatsApp {CONTACT.phone}
+                                </a>
+                                <a
+                                    href={`mailto:${CONTACT.email}`}
+                                    class="text-[15px] leading-6 break-all text-ink transition-colors hover:text-primary"
+                                >
+                                    {CONTACT.email}
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
                 </div>
             </div>
-
-            {
-                tags.length > 0 && (
-                    <div class="gutter flex justify-center bg-cream pb-16 lg:pb-20">
-                        <div class="w-full max-w-195 border-t border-line pt-8">
-                            <p class="pb-4 text-[11px] leading-3.5 font-medium tracking-[0.22em] text-primary uppercase">
-                                Filed Under
-                            </p>
-                            <ul class="flex flex-wrap gap-2.5">
-                                {tags.map((tag) => (
-                                    <li class="border border-line px-3.5 py-2 text-[12px] leading-4 text-muted">
-                                        {tag.replace(/-/g, ' ')}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                )
-            }
         </article>
 
-        <section class="gutter flex flex-col items-center bg-primary pt-16 pb-16 lg:pt-20 lg:pb-20">
-            <div class="flex max-w-180 flex-col items-center gap-4">
-                <p class="text-[11px] leading-3.5 font-medium tracking-[0.28em] text-gold uppercase">
-                    Travel With Us
-                </p>
-                <h2
-                    class="font-display text-center text-[32px] leading-[1.2] font-light text-white lg:text-[42px] lg:leading-13"
-                >
-                    Put this in an itinerary
-                </h2>
-                <p class="text-center text-[16px] leading-7.25 text-sage">
-                    Every safari we run is private — your own guide, your own vehicle, and days
-                    that can move. Tell us which of these places you want in yours.
-                </p>
-                <div class="flex flex-wrap items-center justify-center gap-3.5 pt-3">
+        {/* Featured itineraries, after ~/web/mufasa_new's posts. */}
+        <section class="gutter flex flex-col items-center bg-white pt-18 pb-18 lg:pt-22 lg:pb-24">
+            <div class="shell flex flex-col">
+                <div class="mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-12">
+                    <h2 class="font-display text-[32px] leading-[1.2] font-light text-ink italic lg:text-[44px] lg:leading-13.5">
+                        Featured itineraries
+                    </h2>
                     <a
-                        href="/#safari-packages"
-                        class="flex items-center justify-center border border-white/40 px-8 py-3.75 text-[12px] leading-4 font-medium tracking-[0.2em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-primary"
+                        href="/safari-packages/"
+                        class="flex items-center justify-center bg-primary px-8 py-3.75 text-[12px] leading-4 font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-primary-dark"
                     >
-                        See The Itineraries
-                    </a>
-                    <a
-                        href="/blogs/"
-                        class="rule-link text-[12px] leading-4 font-medium tracking-[0.2em] text-gold uppercase"
-                    >
-                        More From The Journal
+                        See All Itineraries
                     </a>
                 </div>
+                <ul class="grid grid-cols-1 gap-6.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {featured.map((pkg) => <PackageCard pkg={pkg} />)}
+                </ul>
             </div>
         </section>
 
@@ -226,6 +304,8 @@ const pageSchema = {
                 </section>
             )
         }
+
+        <JournalContact topic={title} />
     </main>
     <Footer />
 </Layout>
